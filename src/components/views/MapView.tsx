@@ -8,9 +8,11 @@ import { busLines } from '@/data/mockData';
 
 interface MapViewProps {
   initialSelectedLineId?: string | null;
+  isPremium: boolean;
+  onOpenPremium: () => void;
 }
 
-export default function MapView({ initialSelectedLineId }: MapViewProps) {
+export default function MapView({ initialSelectedLineId, isPremium, onOpenPremium }: MapViewProps) {
   const [selectedLine, setSelectedLine] = useState<BusLine | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [showReportModal, setShowReportModal] = useState(false);
@@ -170,6 +172,8 @@ export default function MapView({ initialSelectedLineId }: MapViewProps) {
               line={selectedLine}
               onReport={handleOpenReport}
               onClose={() => setSelectedLine(null)}
+              isPremium={isPremium}
+              onOpenPremium={onOpenPremium}
             />
           </div>
         )}

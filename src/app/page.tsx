@@ -10,10 +10,16 @@ import PremiumModal from '@/components/PremiumModal';
 export default function Home() {
   const [currentTab, setCurrentTab] = useState('home');
   const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [isPremium, setIsPremium] = useState(false);
   const [selectedLineId, setSelectedLineId] = useState<string | null>(null);
 
   const handleOpenPremium = () => {
     setShowPremiumModal(true);
+  };
+
+  const handleSubscribe = () => {
+    setIsPremium(true);
+    setShowPremiumModal(false);
   };
 
   const handleSelectFavorite = (lineId: string) => {
@@ -30,12 +36,19 @@ export default function Home() {
             onNavigateToAlerts={() => setCurrentTab('alerts')}
             onOpenPremium={handleOpenPremium}
             onSelectFavorite={handleSelectFavorite}
+            isPremium={isPremium}
           />
         );
       case 'map':
-        return <MapView initialSelectedLineId={selectedLineId} />;
+        return (
+          <MapView
+            initialSelectedLineId={selectedLineId}
+            isPremium={isPremium}
+            onOpenPremium={handleOpenPremium}
+          />
+        );
       case 'alerts':
-        return <AlertsView />;
+        return <AlertsView isPremium={isPremium} onOpenPremium={handleOpenPremium} />;
       default:
         return (
           <HomeView
@@ -43,6 +56,7 @@ export default function Home() {
             onNavigateToAlerts={() => setCurrentTab('alerts')}
             onOpenPremium={handleOpenPremium}
             onSelectFavorite={handleSelectFavorite}
+            isPremium={isPremium}
           />
         );
     }
@@ -62,10 +76,8 @@ export default function Home() {
       <PremiumModal
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
-        onSubscribe={() => {
-          setShowPremiumModal(false);
-          alert('✨ ¡Gracias por tu interés en Premium! Esta funcionalidad estará disponible pronto.');
-        }}
+        onSubscribe={handleSubscribe}
+        isPremium={isPremium}
       />
     </>
   );

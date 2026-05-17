@@ -62,7 +62,9 @@ npm run dev
 
 ### 1. Inicio (HomeView)
 - Banner de bienvenida con gradiente celeste/azul
-- **Botón Premium** con icono de corona (abre modal de suscripción)
+- **Botón/Badge Premium** condicional (Free: botón de suscripción, Premium: badge "Miembro Premium")
+- **Banner condicional de venta** (solo Free): "Pásate a Premium por el costo de 3 boletos"
+- **Widget exclusivo Premium**: "Alertas Predictivas Activas" con borde dorado
 - Widget de "Estado del Servicio" con semáforo
 - **Mis Accesos Frecuentes**: 3 líneas favoritas con ETA en tiempo real
 - Accesos rápidos a otras secciones
@@ -103,3 +105,23 @@ npm run dev
 - ✅ **Buscador con dropdown** → sugerencias de líneas
 - ✅ **Favoritos en Home** → navegación directa al Mapa con línea seleccionada
 - ✅ **Búsqueda interactiva** → enfoca colectivo en tiempo real
+- ✅ **Estado Premium global** → toda la UI reacciona al estado de suscripción
+- ✅ **Modal Premium con feedback** → pantalla de agradecimiento tras suscribirse
+- ✅ **Banner condicional Free/Premium** → venta vs. widget exclusivo
+- ✅ **Botón de alarma condicional** → bloqueado con candado (Free) vs. interactivo (Premium)
+- ✅ **IA Predictiva bloqueada** → backdrop-blur con overlay de venta (Free) vs. contenido desbloqueado (Premium)
+
+## 🎨 Estados Visuales Premium
+
+### Usuario Free
+- Banner de venta en Home
+- Botón de alarma deshabilitado con candado
+- Sección de IA Predictiva con blur y overlay
+- Sin widget de alertas predictivas
+
+### Usuario Premium
+- Badge "Miembro Premium" en header
+- Widget de "Alertas Predictivas Activas"
+- Botón de alarma interactivo con gradiente dorado
+- Sección de IA Predictiva desbloqueada con predicciones en tiempo real
+- Bordes dorados en widgets exclusivos

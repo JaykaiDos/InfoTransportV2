@@ -82,7 +82,7 @@ export const premiumOffer = {
   description: 'Alertas predictivas en tiempo real',
   price: '$3000/mes',
   priceComparison: 'Menos de lo que gastás en 2 boletos',
-  features: [
+  features: [ 
     'Notificaciones push de contingencias',
     'Tiempo de llegada estimado más preciso',
     'Alertas de saturación de unidades',
