@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InfoTransport - PWA
 
-## Getting Started
+Prototipo navegable de Progressive Web App para logística de transporte público interurbano en el Gran Resistencia, Chaco.
 
-First, run the development server:
+## 🚀 Características
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Navegación por Pestañas**: 3 vistas independientes (Inicio, Mapa, Alertas)
+- **Diseño Mobile-First**: Bottom navigation bar fija
+- **UI Minimalista**: Paleta de colores celeste/azul (sky/blue)
+- **Datos Simulados**: Mock data para líneas de colectivos y alertas
+- **Componentes Modulares**: Reutilizables y bien estructurados
+- **PWA Ready**: Manifest configurado para instalación
+
+## 📁 Estruct del Proyecto
+
+```
+src/
+├── app/
+│   ├── page.tsx              # Página principal con navegación por tabs
+│   ├── layout.tsx            # Layout con metadata PWA
+│   └── globals.css           # Estilos globales con Tailwind
+├── components/
+│   ├── BottomNavigation.tsx  # Barra de navegación inferior (3 tabs)
+│   ├── Navbar.tsx            # Header superior (minimal)
+│   ├── FakeMap.tsx           # Placeholder de mapa interactivo
+│   ├── AlertFeed.tsx         # Feed de alertas críticas
+│   ├── BusLineDetail.tsx     # Detalle de línea seleccionada
+│   ├── PremiumModal.tsx      # Modal de suscripción premium
+│   ├── ReportModal.tsx       # Modal de reporte de contingencias
+│   └── views/
+│       ├── HomeView.tsx      # Vista de inicio con banner y widgets
+│       ├── MapView.tsx       # Vista exclusiva del mapa
+│       └── AlertsView.tsx    # Centro de alertas y crowdsourcing
+├── data/
+│   └── mockData.ts           # Datos simulados (líneas, alertas)
+└── types/
+    └── index.ts              # Tipos TypeScript
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎨 Paleta de Colores
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Fondo principal**: `bg-slate-50` / `bg-sky-50/30`
+- **Primario**: `text-sky-500`, `bg-sky-600`, gradientes `from-sky-400 to-blue-600`
+- **Secundario**: `text-blue-700`, `bg-blue-600`
+- **Alertas**: Tonos rojizos/rosas (`from-orange-400 to-red-500`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tecnologías
 
-## Learn More
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS
 
-To learn more about Next.js, take a look at the following resources:
+## 📦 Instalación
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔥 Vistas Implementadas
 
-## Deploy on Vercel
+### 1. Inicio (HomeView)
+- Banner de bienvenida con gradiente celeste/azul
+- **Botón Premium** con icono de corona (abre modal de suscripción)
+- Widget de "Estado del Servicio" con semáforo
+- **Mis Accesos Frecuentes**: 3 líneas favoritas con ETA en tiempo real
+- Accesos rápidos a otras secciones
+- Estadísticas en tiempo real
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 2. Mapa (MapView)
+- Mapa de pantalla completa
+- **Buscador interactivo con dropdown de sugerencias**
+  - Sugiere líneas al hacer clic (102, 107, 104, etc.)
+  - Búsqueda en tiempo real por nombre o empresa
+  - Al seleccionar, enfoca automáticamente el colectivo en el mapa
+- Marcadores interactivos de colectivos
+- Panel de detalle de línea seleccionada
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. Alertas (AlertsView)
+- Centro de crowdsourcing de incidencias
+- Filtros por categoría (Paros, Inundaciones, Tránsito)
+- Botón para reportar nuevas incidencias
+- Estadísticas de alertas críticas
+
+## 📱 PWA Features
+
+- Manifest JSON configurado
+- Bottom navigation nativo
+- Offline-ready structure
+- Mobile-optimized viewport
+- Install prompt capable
+
+## 🎯 Funcionalidades Cableadas
+
+- ✅ Navegación por pestañas con estado local
+- ✅ Click en colectivos → abre panel de detalle
+- ✅ Reporte de contingencias → agrega alerta al feed
+- ✅ Filtros de alertas por categoría
+- ✅ Accesos rápidos desde el Home
+- ✅ Semáforo de estado de líneas
+- ✅ **Botón Premium** → modal de validación comercial
+- ✅ **Buscador con dropdown** → sugerencias de líneas
+- ✅ **Favoritos en Home** → navegación directa al Mapa con línea seleccionada
+- ✅ **Búsqueda interactiva** → enfoca colectivo en tiempo real
